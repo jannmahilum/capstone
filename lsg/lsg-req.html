@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Request to Conduct Activity</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background-color: #f4f6f9;
+    display: flex;
+    height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    background-color: #003b27;
+    color: white;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+  .sidebar h2 {
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  .sidebar a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .sidebar a:hover,
+  .sidebar a.active {
+    background-color: #f6b93b;
+    color: #003b27;
+  }
+
+  .main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+  }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #003b27;
+    margin-bottom: 25px;
+  }
+
+  .form-container {
+    background: white;
+    padding: 40px;
+    border-radius: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  input, select {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  input.error, select.error {
+    border-color: #ff4b4b;
+  }
+
+  .error-text {
+    color: #ff4b4b;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+
+  .upload-wrapper {
+    margin: 20px 0;
+  }
+
+  .upload-btn {
+    background: white;
+    border: 2px solid #d4af37;
+    width: 100%;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .upload-note {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #ff4b4b;
+    font-style: italic;
+    text-align: center;
+  }
+
+  .button-row {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .submit-btn {
+    flex: 1;
+    background-color: #004225;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .submit-btn:hover {
+    background-color: #006b39; /* brighter green */
+  }
+  .cancel-btn {
+    flex: 1;
+    background-color: #9e9e9e;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .cancel-btn:hover {
+    background-color: #7a7a7a; /* darker gray */
+  }
+
+  input[type="file"] {
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Local Student Government</h2>
+    <a href="lsg-dash.html">Dashboard</a>
+    <a href="lsg-req.html" class="active">Request to Conduct Activity</a>
+    <a href="lsg-accom.html">Accomplishment Report</a>
+    <a href="lsg-liq.html">Liquidation Report</a>
+    <a href="lsg-form.html">Form Templates</a>
+  </div>
+
+  <div class="main-content">
+    <h1 class="page-title">Request to Conduct Activity</h1>
+
+    <div class="form-container">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Activity Title :</label>
+          <input type="text" class="required">
+          <span class="error-text">Fill this field</span>
+        </div>
+        <div class="form-group">
+          <label>Duration :</label>
+          <input type="text" class="required">
+          <span class="error-text">Fill this field</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Venue/Platform :</label>
+          <input type="text" class="required">
+          <span class="error-text">Fill this field</span>
+        </div>
+        <div class="form-group">
+          <label>Target Participants :</label>
+          <input type="text" class="required">
+          <span class="error-text">Fill this field</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Source of Funds :</label>
+          <input type="text" class="required">
+          <span class="error-text">Fill this field</span>
+        </div>
+        <div class="form-group">
+          <label>Budgetary Requirements :</label>
+          <input type="text" class="required">
+          <span class="error-text">Fill this field</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>SDG's</label>
+          <select class="required">
+            <option value="" disabled selected>Select SDG</option>
+            <option>1. No Poverty</option>
+            <option>2. Zero Hunger</option>
+            <option>3. Good Health and Well-being</option>
+            <option>4. Quality Education</option>
+            <option>5. Gender Equality</option>
+            <option>6. Clean Water and Sanitation</option>
+            <option>7. Affordable and Clean Energy</option>
+            <option>8. Decent Work and Economic Growth</option>
+            <option>9. Industry, Innovation and Infrastructure</option>
+            <option>10. Reduced Inequalities</option>
+            <option>11. Sustainable Cities and Communities</option>
+            <option>12. Responsible Consumption and Production</option>
+            <option>13. Climate Action</option>
+            <option>14. Life Below Water</option>
+            <option>15. Life on Land</option>
+            <option>16. Peace and Justice</option>
+            <option>17. Partnerships for the Goals</option>
+          </select>
+          <span class="error-text">Fill this field</span>
+        </div>
+
+        <div class="form-group">
+          <label>LIKHA AGENDA</label>
+          <select class="required">
+            <option value="" disabled selected>Select Likha Agenda</option>
+            <option>Launchpad of Global Talents and Innovators</option>
+            <option>Interdependence and High Impact Coalitions</option>
+            <option>Knowledge Co-creation, and Technopreneurship</option>
+            <option>Hub for Academic Excellence & Innovation</option>
+            <option>Accelerated Administrative Systems and Digital Transformation</option>
+          </select>
+          <span class="error-text">Fill this field</span>
+        </div>
+      </div>
+
+      <div class="upload-wrapper">
+        <input type="file" id="uploadFile" accept="application/pdf" />
+        <label id="uploadBtn" for="uploadFile" class="upload-btn">⇪ Upload Activity Design</label>
+        <div class="upload-note">Only PDF format is accepted.</div>
+      </div>
+
+      <div class="button-row">
+        <button class="submit-btn" id="submitForm">SUBMIT</button>
+        <button class="cancel-btn" type="button" id="cancelBtn">RESET</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const fields = document.querySelectorAll(".required");
+const cancelBtn = document.getElementById("cancelBtn");
+const uploadBtn = document.getElementById("uploadBtn");
+const uploadFile = document.getElementById("uploadFile");
+
+// realtime validation
+fields.forEach(field => {
+  field.addEventListener("input", () => {
+    if (field.value.trim() !== "") {
+      field.classList.remove("error");
+      field.parentElement.querySelector(".error-text").style.display = "none";
+    }
+  });
+});
+
+// submit validation
+document.getElementById("submitForm").addEventListener("click", function(e) {
+  let valid = true;
+  fields.forEach(field => {
+    const errorText = field.parentElement.querySelector(".error-text");
+    if (!field.value.trim()) {
+      field.classList.add("error");
+      errorText.style.display = "block";
+      valid = false;
+    }
+  });
+  if (!valid) e.preventDefault();
+});
+
+// cancel (reset everything)
+cancelBtn.addEventListener("click", () => {
+  fields.forEach(field => {
+    field.value = "";
+    field.classList.remove("error");
+    field.parentElement.querySelector(".error-text").style.display = "none";
+  });
+  uploadFile.value = "";
+  uploadBtn.textContent = "⇪ Upload Activity Design";
+});
+
+// show uploaded filename
+uploadFile.addEventListener("change", function() {
+  const file = this.files[0];
+  if (file) uploadBtn.textContent = "⇪ " + file.name;
+});
+</script>
+</body>
+</html>

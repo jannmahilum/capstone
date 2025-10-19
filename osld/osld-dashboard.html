@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSLD Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background-color: #003b27;
+      color: white;
+      width: 250px;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      padding: 12px 15px;
+      border-radius: 6px;
+      transition: background 0.3s;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #f6b93b;
+      color: #003b27;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .header {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0c3b2e;
+      margin-bottom: 20px;
+    }
+
+    /* Calendar */
+    .calendar-container {
+      display: flex;
+      gap: 20px;
+    }
+
+    .calendar {
+      flex: 2;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      position: relative;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .month-display {
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .month-display:hover {
+      color: #00693e;
+    }
+
+    .tags {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+
+    .today-tag {
+      background: #e0ecff;
+      color: #0073ff;
+    }
+
+    .event-tag {
+      background: #defde0;
+      color: #008000;
+    }
+
+    .add-btn {
+      font-size: 24px;
+      cursor: pointer;
+      background-color: #0c3b2e;
+      color: white;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    .add-btn:hover {
+      background-color: gold;
+      color: #003b27;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      gap: 5px;
+    }
+
+    .day-header {
+      font-weight: bold;
+      background: #f1f1f1;
+      padding: 8px 0;
+      border-radius: 6px;
+      font-size: 12px;
+    }
+
+    .day {
+      padding: 12px 0;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .day:hover {
+      background: #f7c562;
+    }
+
+    .today {
+     background: #e0ecff;
+      color: #0073ff;
+    }
+
+    .event-day {
+      background: #defde0 !important;
+    
+      font-weight: bold;
+      color: #008000;
+    }
+
+    /* Side Panel */
+    .side-panel {
+      flex: 1;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+    }
+
+    .side-panel h3 {
+      margin-top: 0;
+    }
+
+    /* Month-Year Picker */
+    .month-picker {
+      position: absolute;
+      top: 80px;
+      left: 30%;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      padding: 10px;
+      display: none;
+      flex-direction: row;
+      gap: 10px;
+      z-index: 10;
+      width: auto;
+      min-width: 260px;
+    }
+
+    .month-picker.active {
+      display: flex;
+    }
+
+    .year-select {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 90px;
+    }
+
+    .year-select select {
+      width: 100%;
+      height: 150px;
+      overflow-y: auto;
+      font-size: 14px;
+      padding: 5px;
+    }
+
+    .months-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .month-item {
+      padding: 6px;
+      text-align: center;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .month-item:hover {
+      background: #f6b93b;
+      color: #003b27;
+      font-weight: bold;
+    }
+
+    /* --- Modal Styles --- */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.4);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 40px;
+      border-radius: 10px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-content h3 {
+      margin: 0 0 10px;
+      color: #0c3b2e;
+    }
+
+    .modal-content label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .modal-content input[type="text"],
+    .modal-content input[type="date"] {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .allday {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    #saveEvent,
+    #cancelEvent {
+      background-color: #0c3b2e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: gold;
+      color: #0c3b2e;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>OSLD</h2>
+    <a href="osld-dashboard.html" class="active">Dashboard</a>
+    <a href="osld-account.html">Accounts</a>
+    <a href="osld-submissions.html">Submissions</a>
+    <a href="osld-forms.html">Form Templates</a>
+    <a href="osld-create-account.html">Create Account</a>
+  </div>
+
+  <div class="main-content">
+    <div class="header">Admin Calendar</div>
+
+    <div class="calendar-container">
+      <div class="calendar">
+        <div class="calendar-header">
+          <span class="month-display" id="monthDisplay">Month</span>
+          <div class="tags">
+            <span class="tag today-tag">TODAY</span>
+            <span class="tag event-tag">EVENT</span>
+          </div>
+          <span class="add-btn" id="addEventBtn">+</span>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="side-panel">
+        <h3>Event</h3>
+        <p id="todayDate"></p>
+        <ul id="todayEvents"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Month Picker -->
+  <div class="month-picker" id="monthPicker">
+    <div class="year-select">
+      <select id="yearSelect" size="7"></select>
+    </div>
+    <div class="months-container" id="monthsContainer"></div>
+  </div>
+
+  <!-- Add Event Modal -->
+  <div class="modal" id="eventModal">
+    <div class="modal-content">
+      <h3>New Event</h3>
+      <label>Title:</label>
+      <input type="text" id="eventTitle" placeholder="Enter event title">
+
+      <label>Start Date:</label>
+      <input type="date" id="startDate">
+
+      <label>End Date:</label>
+      <input type="date" id="endDate">
+
+      <div class="allday">
+        <input type="checkbox" id="allDay">
+        <label for="allDay">All Day</label>
+      </div>
+
+      <button id="saveEvent">Save Event</button>
+      <button id="cancelEvent">Cancel</button>
+    </div>
+  </div>
+
+<script>
+  const calendarGrid = document.getElementById('calendarGrid');
+  const monthDisplay = document.getElementById('monthDisplay');
+  const todayDate = document.getElementById('todayDate');
+  const todayEvents = document.getElementById('todayEvents');
+  const monthPicker = document.getElementById('monthPicker');
+  const yearSelect = document.getElementById('yearSelect');
+  const monthsContainer = document.getElementById('monthsContainer');
+  const addEventBtn = document.getElementById('addEventBtn');
+  const eventModal = document.getElementById('eventModal');
+  const cancelEvent = document.getElementById('cancelEvent');
+  const saveEvent = document.getElementById('saveEvent');
+  const eventTitle = document.getElementById('eventTitle');
+  const startDate = document.getElementById('startDate');
+  const endDate = document.getElementById('endDate');
+
+  let currentDate = new Date();
+  let events = [];
+
+  const monthNames = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+  const dayHeaders = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+  function renderCalendar(date) {
+    calendarGrid.innerHTML = "";
+
+    // Header row
+    dayHeaders.forEach(d => {
+      const header = document.createElement("div");
+      header.classList.add("day-header");
+      header.textContent = d;
+      calendarGrid.appendChild(header);
+    });
+
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    monthDisplay.textContent = `${monthNames[month]} ${year}`;
+
+    // Empty cells before first day
+    for (let i = 0; i < firstDay; i++) {
+      calendarGrid.appendChild(document.createElement("div"));
+    }
+
+    // Days
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dayDiv = document.createElement("div");
+      dayDiv.classList.add("day");
+
+      const dateLabel = document.createElement("div");
+      dateLabel.textContent = d;
+      dateLabel.style.fontWeight = "600";
+
+      dayDiv.appendChild(dateLabel);
+
+      const fullDate = new Date(year, month, d);
+      fullDate.setHours(0,0,0,0);
+
+      // 🔹 Highlight today's real date
+      if (
+        fullDate.getTime() === today.getTime() &&
+        today.getMonth() === month &&
+        today.getFullYear() === year
+      ) {
+        dayDiv.classList.add("today");
+      }
+
+      // 🔹 Find events for this date
+      const dayEvents = events.filter(ev => {
+        const start = new Date(ev.start);
+        const end = new Date(ev.end);
+        start.setHours(0,0,0,0);
+        end.setHours(23,59,59,999);
+        return fullDate >= start && fullDate <= end;
+      });
+
+      // 🔹 Show event titles inside day box
+      if (dayEvents.length > 0) {
+        dayDiv.classList.add("event-day");
+        dayEvents.forEach(ev => {
+          const evLabel = document.createElement("div");
+          evLabel.textContent = ev.title;
+          evLabel.style.fontSize = "11px";
+          evLabel.style.marginTop = "4px";
+          evLabel.style.background = "#0c3b2e";
+          evLabel.style.color = "white";
+          evLabel.style.borderRadius = "4px";
+          evLabel.style.padding = "2px 4px";
+          evLabel.style.overflow = "hidden";
+          evLabel.style.textOverflow = "ellipsis";
+          evLabel.style.whiteSpace = "nowrap";
+          dayDiv.appendChild(evLabel);
+        });
+      }
+
+      // 🔹 Clicking date shows all its events in the side panel
+      dayDiv.addEventListener("click", () => {
+        todayDate.textContent = fullDate.toDateString();
+        todayEvents.innerHTML = "";
+
+        if (dayEvents.length > 0) {
+          dayEvents.forEach(ev => {
+            const li = document.createElement("li");
+            li.textContent = ev.title;
+            todayEvents.appendChild(li);
+          });
+        } else {
+          const li = document.createElement("li");
+          li.textContent = "No events.";
+          todayEvents.appendChild(li);
+        }
+      });
+
+      calendarGrid.appendChild(dayDiv);
+    }
+  }
+
+  // Month picker
+  function openMonthPicker() {
+    if (monthPicker.classList.contains("active")) {
+      monthPicker.classList.remove("active");
+      return;
+    }
+
+    yearSelect.innerHTML = "";
+    for (let i = 1980; i <= 2100; i++) {
+      const option = document.createElement("option");
+      option.value = i;
+      option.textContent = i;
+      if (i === currentDate.getFullYear()) option.selected = true;
+      yearSelect.appendChild(option);
+    }
+
+    monthsContainer.innerHTML = "";
+    monthNames.forEach((m, i) => {
+      const div = document.createElement("div");
+      div.classList.add("month-item");
+      div.textContent = m.substring(0,3).toUpperCase();
+      div.addEventListener("click", () => {
+        currentDate.setMonth(i);
+        currentDate.setFullYear(parseInt(yearSelect.value));
+        monthPicker.classList.remove("active");
+        renderCalendar(currentDate);
+      });
+      monthsContainer.appendChild(div);
+    });
+
+    monthPicker.classList.add("active");
+  }
+
+  monthDisplay.addEventListener("click", openMonthPicker);
+
+  addEventBtn.addEventListener("click", () => {
+    eventModal.style.display = "flex";
+  });
+
+  cancelEvent.addEventListener("click", () => {
+    eventModal.style.display = "none";
+  });
+
+  window.addEventListener("click", (e) => {
+    if (e.target === eventModal) eventModal.style.display = "none";
+  });
+
+  saveEvent.addEventListener("click", () => {
+    if (!eventTitle.value || !startDate.value || !endDate.value) {
+      alert("Please fill in all fields");
+      return;
+    }
+
+    const start = new Date(startDate.value);
+    const end = new Date(endDate.value);
+    if (start > end) {
+      alert("End date cannot be before start date!");
+      return;
+    }
+
+    events.push({
+      title: eventTitle.value,
+      start: startDate.value,
+      end: endDate.value
+    });
+
+    eventModal.style.display = "none";
+    eventTitle.value = "";
+    startDate.value = "";
+    endDate.value = "";
+    renderCalendar(currentDate);
+  });
+
+  renderCalendar(currentDate);
+</script>
+
+
+</body>
+</html>

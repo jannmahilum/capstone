@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AO Dashboard</title>
+<style>
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: #f4f6f9;
+  display: flex;
+  height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  background-color: #003b27;
+  color: white;
+  width: 250px;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+.sidebar h2 {
+  color: #d4af37;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.sidebar a {
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  padding: 12px 15px;
+  border-radius: 6px;
+  transition: background 0.3s;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: #f6b93b;
+  color: #003b27;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 20px 30px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* Header */
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+
+     
+}
+.header-left {
+      font-size: 28px;
+      font-weight: 700;
+      color: #003b27;
+      margin-bottom: 25px;
+    
+    }
+#backDashboard {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #0c3b2e;
+}
+.header-center {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #0c3b2e;
+  flex: 1;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+.icon-wrapper {
+  position: relative;
+}
+.icon-wrapper svg {
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  fill: #0c3b2e;
+  transition: 0.3s;
+}
+.icon-wrapper svg:hover { fill: #f6b93b; }
+.notif-dropdown {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  width: 220px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  padding: 10px;
+  display: none;
+  font-size: 14px;
+  z-index: 50;
+}
+
+/* Calendar */
+.calendar-container { display: flex; gap: 20px; }
+.calendar {
+  flex: 2;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+.calendar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.month-display { font-weight: bold; font-size: 20px; }
+.tags { display: flex; gap: 10px; align-items: center; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.today-tag { background: #e0ecff; color: #0073ff; }
+.event-tag { background: #defde0; color: #008000; }
+.deadline-tag { background: #ff4d4d; color: white; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 5px; }
+.day-header { font-weight: bold; background: #f1f1f1; padding: 8px 0; border-radius: 6px; font-size: 12px; }
+.day { padding: 12px 0; border-radius: 6px; font-weight: 500; cursor: default; }
+.today { background: #e0ecff; color: #0073ff; }
+
+/* Inbox Side Panel */
+.side-panel {
+  flex: 1;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  padding: 20px;
+}
+
+/* Profile Page */
+.profile-page { display: none; }
+.profile-content { display:flex; flex-direction:column; gap:20px; }
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card h3 { margin:0; font-size:1.2rem; color:#003b27; border-bottom:1px solid #f1f1f1; padding-bottom:5px; }
+table { width:100%; border-collapse:collapse; margin-top:10px; }
+th, td { text-align:left; padding:8px; border-bottom:1px solid #e0e0e0; }
+.add-btn, .save-btn {
+  background-color:#0c3b2e; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; font-weight:bold;
+}
+.add-btn:hover, .save-btn:hover { background-color:gold; color:#003b27; }
+.file-group, .platform-group { display:flex; flex-direction:column; gap:5px; margin-top:10px; }
+input[type="text"], input[type="file"] { padding:6px 10px; border:1px solid #ccc; border-radius:6px; font-size:14px; }
+
+</style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Graduation Student Council</h2>
+    <a href="gsc-dash.html" class="active">Dashboard</a>
+    <a href="gsc-req.html">Request to Conduct Activity</a>
+    <a href="gsc-accom.html">Accomplishment Report</a>
+    <a href="gsc-liq.html">Liquidation Report</a>
+    <a href="gsc-form.html"> Form Templates </a>
+  </div>
+
+<div class="main-content">
+  <!-- Header -->
+  <div class="header-container">
+    <div class="header-left">
+      <button id="backDashboard">&lt;</button>
+      <span id="dashboardLabel">GSC Dashboard</span>
+    </div>
+    <div class="header-center" id="headerCenter"></div>
+    <div class="header-right">
+      <div class="icon-wrapper">
+        <svg id="notifIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v4H4a1 1 0 0 0 0 2h16a1 1 0 0 0 0-2h-1V9a7 7 0 0 0-7-7zm0 20a3 3 0 0 0 3-3H9a3 3 0 0 0 3 3z"/></svg>
+        <div class="notif-dropdown" id="notifDropdown">
+          <h4>Notifications</h4>
+          <p>No notifications.</p>
+        </div>
+      </div>
+      <div class="icon-wrapper">
+        <svg id="profileIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-5 0-9 2.5-9 5v3h18v-3c0-2.5-4-5-9-5z"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div class="dashboard-page">
+    <div class="calendar-container">
+      <div class="calendar">
+        <div class="calendar-header">
+          <span class="month-display" id="monthDisplay"></span>
+          <span class="tags">
+            <span class="tag today-tag">TODAY</span>
+            <span class="tag event-tag">EVENT</span>
+            <span class="tag deadline-tag">DEADLINE</span>
+          </span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="side-panel">
+        <h3>Inbox</h3>
+        <ul id="todayEvents">
+          <li>No messages.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Page -->
+  <div class="profile-page">
+    <div class="profile-content">
+      <div class="card">
+        <h3>Accreditation Plaque</h3>
+        <p>Status: Not Accredited</p>
+      </div>
+
+      <div class="card">
+        <h3>Officers</h3>
+        <table id="officersTable">
+          <thead>
+            <tr><th>Name</th><th>Position</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="Name"></td>
+              <td><input type="text" placeholder="Position"></td>
+              <td><button class="add-btn" onclick="this.closest('tr').remove()">Remove</button></td>
+            </tr>
+            <tr><td colspan="3"><button class="add-btn" onclick="addOfficer()">Add Officer</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Adviser</h3>
+        <table id="advisersTable">
+          <thead>
+            <tr><th>Name</th><th>Position</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="text" placeholder="Name"></td>
+              <td><input type="text" placeholder="Position"></td>
+              <td><button class="add-btn" onclick="this.closest('tr').remove()">Remove</button></td>
+            </tr>
+            <tr><td colspan="3"><button class="add-btn" onclick="addAdviser()">Add Adviser</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card file-group">
+        <label>Resolution (Upload PDF)</label>
+        <input type="file">
+      </div>
+
+      <div class="card file-group">
+        <label>Annual Action Plan (Upload PDF)</label>
+        <input type="file">
+      </div>
+
+      <div class="card platform-group">
+        <label>Platform</label>
+        <input type="text" placeholder="Facebook Page">
+        <input type="text" placeholder="Other Platform">
+        <button class="save-btn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const calendarGrid = document.getElementById('calendarGrid');
+const monthDisplay = document.getElementById('monthDisplay');
+
+let currentDate = new Date();
+const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const dayHeaders = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+function renderCalendar(date){
+  calendarGrid.innerHTML="";
+  dayHeaders.forEach(d=>{
+    const header = document.createElement("div");
+    header.classList.add("day-header");
+    header.textContent=d;
+    calendarGrid.appendChild(header);
+  });
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const firstDay = new Date(year, month,1).getDay();
+  const daysInMonth = new Date(year,month+1,0).getDate();
+  const today = new Date(); today.setHours(0,0,0,0);
+  monthDisplay.textContent=`${monthNames[month]} ${year}`;
+  for(let i=0;i<firstDay;i++) calendarGrid.appendChild(document.createElement("div"));
+  for(let d=1;d<=daysInMonth;d++){
+    const dayDiv=document.createElement("div");
+    dayDiv.classList.add("day");
+    const dateLabel=document.createElement("div");
+    dateLabel.textContent=d;
+    dateLabel.style.fontWeight="600";
+    dayDiv.appendChild(dateLabel);
+    const fullDate=new Date(year,month,d); fullDate.setHours(0,0,0,0);
+    if(fullDate.getTime()===today.getTime()) dayDiv.classList.add("today");
+    calendarGrid.appendChild(dayDiv);
+  }
+}
+renderCalendar(currentDate);
+
+// Notification
+const notifIcon=document.getElementById('notifIcon');
+const notifDropdown=document.getElementById('notifDropdown');
+notifIcon.addEventListener('click', ()=>{ notifDropdown.style.display = notifDropdown.style.display==='block'?'none':'block'; });
+document.addEventListener('click', e=>{ if(!notifIcon.contains(e.target) && !notifDropdown.contains(e.target)) notifDropdown.style.display='none'; });
+
+// Profile
+const profileIcon=document.getElementById('profileIcon');
+const dashboardPage=document.querySelector('.dashboard-page');
+const profilePage=document.querySelector('.profile-page');
+const headerCenter=document.getElementById('headerCenter');
+const backDashboard=document.getElementById('backDashboard');
+const dashboardLabel=document.getElementById('dashboardLabel');
+
+profileIcon.addEventListener('click',()=>{
+  dashboardPage.style.display='none';
+  profilePage.style.display='block';
+  headerCenter.textContent='Organization';
+  backDashboard.style.display='inline';
+  dashboardLabel.style.display='none';
+});
+
+backDashboard.addEventListener('click',()=>{
+  dashboardPage.style.display='block';
+  profilePage.style.display='none';
+  headerCenter.textContent='';
+  backDashboard.style.display='none';
+  dashboardLabel.style.display='inline';
+});
+
+// Add officer/adviser
+function addOfficer(){
+  const tbody=document.querySelector('#officersTable tbody');
+  const row=document.createElement('tr');
+  row.innerHTML='<td><input type="text" placeholder="Name"></td><td><input type="text" placeholder="Position"></td><td><button class="add-btn" onclick="this.closest(\'tr\').remove()">Remove</button></td>';
+  tbody.insertBefore(row, tbody.lastElementChild);
+}
+function addAdviser(){
+  const tbody=document.querySelector('#advisersTable tbody');
+  const row=document.createElement('tr');
+  row.innerHTML='<td><input type="text" placeholder="Name"></td><td><input type="text" placeholder="Position"></td><td><button class="add-btn" onclick="this.closest(\'tr\').remove()">Remove</button></td>';
+  tbody.insertBefore(row, tbody.lastElementChild);
+}
+</script>
+</body>
+</html>

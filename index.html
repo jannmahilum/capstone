@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSLD Management System - Login</title>
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-card {
+      background-color: #fff;
+      width: 380px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      text-align: center;
+      padding: 30px 40px 40px;
+      position: relative;
+    }
+
+    .login-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: #d4af37;
+    }
+
+    .login-title {
+      color: #0c3b2e;
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+select,
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+
+    select:focus,
+    input:focus {
+      border-color: #0c3b2e;
+    }
+
+    .password-field {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .password-field input {
+      width: 100%;
+      padding: 10px 40px 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .password-field input:focus {
+      border-color: #0c3b2e;
+    }
+
+.toggle-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-100%); /* move it slightly up */
+  width: 18px; /* reduce a bit so it aligns visually with text */
+  height: 18px;
+  cursor: pointer;
+  fill: #777;
+  transition: fill 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+    .toggle-eye:hover {
+      fill: #0c3b2e;
+    }
+
+    .login-btn {
+      width: 100%;
+      background-color: #0c3b2e;
+      color: white;
+      font-weight: 700;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #125c45;
+    }
+
+    .login-btn:active {
+      transform: scale(0.98);
+    }
+
+    .message {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .success {
+      color: #0c3b2e;
+    }
+
+    .error {
+      color: #c0392b;
+    }
+
+    ::placeholder {
+      color: #999;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-card">
+    <h2 class="login-title">OSLD Management System</h2>
+
+    <form id="loginForm">
+      <label for="organization">Organization:</label>
+      <select id="organization" name="organization" required>
+        <option value="" disabled selected>Select organization</option>
+        <option>OFFICE OF STUDENT AND LIDERSHIP DEVELOPMENT</option>
+        <option>ACCREDITED ORGANIZATIONS</option>
+        <option>LOCAL STUDENT GOVERNMENT</option>
+        <option>GRADUATING STUDENT COUNCIL</option>
+        <option>UNIVERSITY STUDENT ENTREPRENUERHIP DEVELOPMENT UNIT</option>
+        <option>COMMISION OF AUDIT</option>
+        <option>UNIVERSITY STUDENT GOVERNMENT</option>
+        <option>LEAGUE OF CAMPUS ORGANIZATION</option>
+        <option>THE GOLD PANICLES</option>
+      </select>
+
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="example@carsu.edu.ph"
+        required
+      />
+
+<label for="password">Password:</label>
+<div class="password-field">
+  <input
+    type="password"
+    id="password"
+    name="password"
+    placeholder="Enter password."
+    required
+  />
+  <!-- Default: Closed Eye -->
+  <svg
+    class="toggle-eye"
+    id="togglePassword"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+  >
+    <!-- Closed eye icon -->
+    <path
+      id="eyeIcon"
+      d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"
+    />
+  </svg>
+</div>
+
+
+
+      <button type="submit" class="login-btn">Log In</button>
+      <div id="message" class="message"></div>
+    </form>
+  </div>
+
+<script>
+const togglePassword = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+const eyeIcon = document.getElementById("eyeIcon");
+
+togglePassword.addEventListener("click", () => {
+  const isPassword = passwordInput.type === "password";
+  passwordInput.type = isPassword ? "text" : "password";
+
+  // Swap between open and closed eye SVG paths
+  eyeIcon.setAttribute(
+    "d",
+    isPassword
+      ? "M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zm11 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" // open eye
+      : "M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zm0 12a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z" // closed eye
+  );
+
+  togglePassword.style.fill = isPassword ? "#0c3b2e" : "#777";
+});
+
+
+  // ===== LOGIN VALIDATION =====
+  const loginForm = document.getElementById("loginForm");
+  const message = document.getElementById("message");
+
+  // Mapping organization names to their dashboard files
+  const orgDashboards = {
+    "OFFICE OF STUDENT AND LIDERSHIP DEVELOPMENT": "osld/osld-dashboard.html",
+    "ACREDITED ORGANIZATIONS": "ao/ao-dash.html",
+    "LOCAL STUDENT GOVERNMENT": "lsg/lsg-dash.html",
+    "GRADUATING STUDENT COUNCIL": "gsc/gsc-dash.html",
+    "UNIVERSITY STUDENT ENTREPRENUERHIP DEVELOPMENT UNIT": "usedu/usedu-dash.html",
+    "COMMISION OF AUDIT": "coa/coa-dash.html",
+    "UNIVERSITY STUDENT GOVERNMENT": "usg/usg-dash.html",
+    "LEAGUE OF CAMPUS ORGANIZATION": "lco/lco-dash.html",
+    "THE GOLD PANICLES": "tgp/tgp-dash.html",
+  };
+
+  loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const org = document.getElementById("organization").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const pass = document.getElementById("password").value.trim();
+
+    const orgAccounts = JSON.parse(localStorage.getItem("orgAccounts")) || {};
+
+    // === Built-in admin check ===
+    if (
+      org === "OFFICE OF STUDENT AND LIDERSHIP DEVELOPMENT" &&
+      email === "OSLD@carsu.edu.ph" &&
+      pass === "OSLDsite"
+    ) {
+      message.textContent = "✅ Login successful! Redirecting...";
+      message.className = "message success";
+      localStorage.setItem("loggedInUser", JSON.stringify({ org, email, role: "Admin" }));
+      setTimeout(() => (window.location.href = orgDashboards[org]), 1000);
+      return;
+    }
+
+    // === Search in stored accounts ===
+    const readableOrg = {
+      "OFFICE OF STUDENT AND LIDERSHIP DEVELOPMENT": "Office of Student and Leadership Development",
+      "ACREDITED ORGANIZATIONS": "Accredited Organizations",
+      "LOCAL STUDENT GOVERNMENT": "Local Student Government",
+      "GRADUATING STUDENT COUNCIL": "Graduating Student Council",
+      "UNIVERSITY STUDENT ENTREPRENUERHIP DEVELOPMENT UNIT": "University Student Entrepreneurship Development Unit",
+      "UNIVERSITY STUDENT GOVERNMENT": "University Student Government",
+      "COMMISION OF AUDIT": "Commission of Audit",
+      "LEAGUE OF CAMPUS ORGANIZATION": "League of Campus Organization",
+      "THE GOLD PANICLES": "The Gold Panicles"
+    };
+
+    const accounts = orgAccounts[readableOrg[org]] || [];
+    const found = accounts.find(acc => acc.email === email && acc.password === pass);
+
+    if (found) {
+      message.textContent = "✅ Login successful! Redirecting...";
+      message.className = "message success";
+      localStorage.setItem("loggedInUser", JSON.stringify(found));
+      setTimeout(() => (window.location.href = orgDashboards[org]), 1000);
+    } else {
+      message.textContent = "❌ Invalid organization, email, or password.";
+      message.className = "message error";
+    }
+  });
+</script>
+
+
+
+</body>
+</html>

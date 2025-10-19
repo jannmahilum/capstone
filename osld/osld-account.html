@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSLD Accounts</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      height: 100vh;
+    }
+
+    .sidebar {
+      background-color: #003b27;
+      color: white;
+      width: 250px;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: white;
+      font-weight: 600;
+      padding: 12px 15px;
+      border-radius: 6px;
+      transition: background 0.3s;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: block;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background-color: #f6b93b;
+      color: #003b27;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .header {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0c3b2e;
+      margin-bottom: 20px;
+    }
+
+    .accounts-container {
+      display: flex;
+      gap: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .accounts-list {
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accounts-list button {
+      width: 100%;
+      padding: 12px;
+      text-align: left;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #f5f5f5;
+      color: #555;
+      transition: 0.2s;
+    }
+
+    .accounts-list button:hover {
+      background-color: #f6b93b;
+      color: #003b27;
+    }
+
+    .accounts-list button.active {
+      background-color: #003b27;
+      color: white;
+    }
+
+    .account-details {
+      flex: 1;
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid #eee;
+    }
+
+    .account-details h3 {
+      color: #0c3b2e;
+      margin-top: 0;
+    }
+
+    .account-box {
+      background: #f4f6f9;
+      padding: 10px 15px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      border-left: 4px solid #003b27;
+    }
+
+    .account-box strong {
+      color: #003b27;
+    }
+
+   .status-badge {
+      background-color: #28a745;
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 12px;
+    }
+
+.status-badge.inactive {
+  background-color: #dc3545;
+}
+    
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>OSLD</h2>
+    <a href="osld-dashboard.html">Dashboard</a>
+    <a href="osld-account.html" class="active">Accounts</a>
+    <a href="osld-submissions.html">Submissions</a>
+    <a href="osld-forms.html">Form Templates</a>
+    <a href="osld-create-account.html">Create Account</a>
+  </div>
+
+  <div class="main-content">
+    <div class="header">Accounts</div>
+
+    <div class="accounts-container">
+      <div class="accounts-list">
+        <button data-name="Office of Student and Leadership Development" class="active">
+          Office of Student and Leadership Development
+        </button>
+        <button data-name="Accredited Organizations">Accredited Organizations</button>
+        <button data-name="Local Student Government">Local Student Government</button>
+        <button data-name="Graduating Student Council">Graduating Student Council</button>
+        <button data-name="University Student Entrepreneurship Development Unit">
+          University Student Entrepreneurship Development Unit
+        </button>
+        <button data-name="University Student Government">University Student Government</button>
+        <button data-name="Commission of Audit">Commission of Audit</button>
+        <button data-name="League of Campus Organization">League of Campus Organization</button>
+        <button data-name="The Gold Panicles">The Gold Panicles</button>
+      </div>
+
+      <div class="account-details" id="accountDetails">
+        <h3>Office of Student and Leadership Development</h3>
+        <div class="account-box">
+          <strong>Email:</strong> OSLD@carsu.edu.ph <br>
+          <strong>Role:</strong> Administrator
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  const buttons = document.querySelectorAll(".accounts-list button");
+  const details = document.getElementById("accountDetails");
+
+  // Load all accounts from localStorage
+  const orgAccounts = JSON.parse(localStorage.getItem("orgAccounts")) || {
+    "Office of Student and Leadership Development": [],
+    "Accredited Organizations": [],
+    "Local Student Government": [],
+    "Graduating Student Council": [],
+    "University Student Entrepreneurship Development Unit": [],
+    "University Student Government": [],
+    "Commission of Audit": [],
+    "League of Campus Organization": [],
+    "The Gold Panicles": []
+  };
+
+  // Default built-in admin (always exists)
+  const builtInAdmin = {
+    email: "OSLD@carsu.edu.ph",
+    role: "Administrator",
+    status: "Active",
+  };
+
+  function displayAccounts(orgName) {
+    details.innerHTML = `<h3>${orgName}</h3>`;
+
+    // Show built-in OSLD admin box first (only for OSLD)
+    if (orgName === "Office of Student and Leadership Development") {
+      details.innerHTML += `
+        <div class="account-box">
+          <strong>Email:</strong> ${builtInAdmin.email}
+          <span class="status-badge active">${builtInAdmin.status}</span><br>
+          <strong>Role:</strong> ${builtInAdmin.role}
+        </div>
+      `;
+    }
+
+    const accounts = orgAccounts[orgName] || [];
+
+    if (accounts.length === 0) {
+      details.innerHTML += `<p>No accounts yet.</p>`;
+      return;
+    }
+
+    // Show user-created accounts
+    accounts.forEach(acc => {
+      details.innerHTML += `
+        <div class="account-box">
+          <strong>Email:</strong> ${acc.email}
+          <span class="status-badge ${acc.status === "Active" ? "active" : "inactive"}">
+            ${acc.status}
+          </span><br>
+          <strong>Role:</strong> ${acc.role}
+        </div>
+      `;
+    });
+  }
+
+  // Button click events
+  buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      buttons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const orgName = btn.dataset.name;
+      displayAccounts(orgName);
+    });
+  });
+
+  // Default display (OSLD)
+  displayAccounts("Office of Student and Leadership Development");
+</script>
+
+
+
+
+</body>
+</html>
